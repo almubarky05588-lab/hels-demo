@@ -1,0 +1,342 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>لوحة تحكم هيلس</title>
+
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Tajawal:wght@400;500;700;800&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:light dark;--g:#00CE7D;--gd:light-dark(#00A866,#3ee0a0);--gl:light-dark(#E5F9F0,#10301f);--gm:light-dark(#B8F0D8,#1d5a3e);--ink:light-dark(#231F20,#F2F1ED);--ink2:light-dark(#5B5758,#B9B5B6);--mut:light-dark(#8F8B8C,#8a8687);--line:light-dark(#E8E7E3,#2e2b2c);--bg:light-dark(#F7F7F4,#141213);--card:light-dark(#fff,#1d1a1b);--side:#231F20;--red:#E5484D;--redl:light-dark(#FDECEC,#3a1a1b);--amb:#D48A06;--ambl:light-dark(#FFF4DD,#3a2c10);--blue:#2F6FEB;--bluel:light-dark(#E8F0FE,#14213d)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:15px/1.55 Tajawal,system-ui,sans-serif;overflow-x:clip}
+h1,h2,h3,p{margin:0}h1{font-size:28px;line-height:1.15;font-weight:800}h2{font-size:20px;font-weight:700}h3{font-size:16px;font-weight:700}
+button,input,select{font:inherit;color:inherit}
+.scroll{overflow-x:auto}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+</style>
+</head>
+<body>
+<style>
+.app{display:grid;grid-template-columns:260px minmax(0,1fr);min-height:100vh}
+aside{background:var(--side);color:#fff;padding:24px 14px;display:flex;flex-direction:column;gap:4px;position:sticky;top:0;height:100vh}
+.logo{display:flex;align-items:center;gap:12px;padding:0 10px 22px}.logo svg{fill:var(--g)}.logo i{width:1.5px;height:24px;background:var(--g);display:block}
+aside nav{overflow-y:auto;display:flex;flex-direction:column;gap:2px}
+nav a{display:flex;align-items:center;gap:10px;padding:8px 14px;border-radius:12px;color:#fff;text-decoration:none;font-weight:500}
+nav a svg{width:20px;height:20px;stroke:#8F8B8C;fill:none;stroke-width:2;stroke-linecap:round;stroke-linejoin:round;flex:none}
+nav a:hover{background:#ffffff14}nav a.on{background:var(--g);color:#231F20}nav a.on svg{stroke:#231F20}
+nav a b{margin-inline-start:auto;background:var(--amb);color:#231F20;border-radius:99px;font-size:12px;padding:0 8px}
+.me{margin-top:auto;background:#ffffff12;border-radius:14px;padding:12px;display:flex;gap:10px;align-items:center}
+.av{width:36px;height:36px;border-radius:50%;background:var(--g);color:#231F20;display:grid;place-items:center;font-weight:800;flex:none}
+.me small{display:block;color:#8F8B8C;font-size:12px}
+main{padding:28px;display:flex;flex-direction:column;gap:20px}
+.head{display:flex;justify-content:space-between;align-items:flex-end;gap:16px;flex-wrap:wrap}.head p{color:var(--ink2)}
+.tools{display:flex;gap:10px;flex-wrap:wrap}
+.sel,.search{height:44px;border-radius:12px;background:var(--card);border:1px solid var(--line);padding:0 14px}
+.search{min-width:260px;font-size:16px}
+.btn{height:44px;border-radius:12px;border:0;padding:0 18px;font-weight:700;cursor:pointer;background:var(--g);color:#231F20}
+.btn.dark{background:var(--ink);color:var(--bg)}.btn.out{background:var(--card);border:1px solid var(--line)}.btn.danger{background:var(--redl);color:var(--red)}.btn.soft{background:var(--gl);color:var(--gd)}
+.btn:focus-visible,a:focus-visible,input:focus-visible,select:focus-visible{outline:3px solid var(--g);outline-offset:2px}
+.card{background:var(--card);border:1px solid var(--line);border-radius:18px;padding:20px}
+.grid4{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:14px}
+.kpi .ic{width:40px;height:40px;border-radius:12px;display:grid;place-items:center;background:var(--gl)}
+.kpi .ic svg{width:20px;height:20px;stroke:var(--gd);fill:none;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
+.kpi .top{display:flex;justify-content:space-between;align-items:center;margin-bottom:10px}.kpi small{color:var(--ink2)}.kpi strong{display:block;font-size:26px;font-weight:800}
+.kpi em{font-style:normal;font-size:13px;color:var(--gd);font-weight:700}
+.badge{display:inline-block;border-radius:99px;padding:3px 10px;font-size:12px;font-weight:700;white-space:nowrap}
+.b-g{background:var(--gl);color:var(--gd)}.b-a{background:var(--ambl);color:var(--amb)}.b-r{background:var(--redl);color:var(--red)}.b-b{background:var(--bluel);color:var(--blue)}.b-x{background:var(--bg);color:var(--ink2)}.b-k{background:var(--ink);color:var(--g)}
+table{width:100%;border-collapse:collapse}th{background:var(--bg);color:var(--ink2);font-size:13px;font-weight:500;text-align:start;padding:12px 16px;white-space:nowrap}
+td{padding:13px 16px;border-top:1px solid var(--line);text-align:start}tr.click{cursor:pointer}tr.click:hover td{background:var(--gl)}
+.tbl{background:var(--card);border:1px solid var(--line);border-radius:18px;overflow:hidden}
+.num{font-weight:700;font-variant-numeric:tabular-nums;white-space:nowrap}
+.note{border-radius:14px;padding:12px 14px;font-size:14px;color:var(--ink2);display:flex;gap:10px;align-items:flex-start}
+.note.a{background:var(--ambl)}.note.b{background:var(--bluel)}.note.g{background:var(--gl)}
+.sample{font-size:13px;color:var(--mut)}
+.tg{width:46px;height:28px;border-radius:14px;background:var(--line);border:0;position:relative;cursor:pointer;flex:none}
+.tg::after{content:"";position:absolute;top:3px;inset-inline-start:3px;width:22px;height:22px;border-radius:50%;background:#fff;transition:.2s}
+.tg[aria-pressed=true]{background:var(--g)}.tg[aria-pressed=true]::after{inset-inline-start:21px}
+.view{display:none;flex-direction:column;gap:20px}.view.on{display:flex}
+.two{display:grid;grid-template-columns:minmax(0,1fr) 340px;gap:16px}
+.kv{display:flex;justify-content:space-between;gap:12px;padding:6px 0}.kv span{color:var(--ink2)}
+.toast{position:fixed;bottom:24px;inset-inline-start:50%;transform:translateX(50%);background:var(--ink);color:var(--bg);padding:12px 20px;border-radius:14px;font-weight:700;opacity:0;pointer-events:none;transition:.25s}.toast.on{opacity:1}
+.mtop{display:none}
+@media(max-width:1100px){.grid4{grid-template-columns:repeat(2,minmax(0,1fr))}.two{grid-template-columns:minmax(0,1fr)}}
+@media(max-width:820px){.app{grid-template-columns:minmax(0,1fr)}aside{position:static;height:auto;padding:14px;gap:10px}aside .me{display:none}aside nav{display:flex;overflow-x:auto;gap:6px;padding-bottom:4px}nav a{flex:none;padding:8px 12px}.logo{padding:0 4px}main{padding:18px}.search{min-width:0;flex:1}}
+@media(max-width:600px){table{font-size:13px}.stack thead{display:none}.stack tr{display:grid;padding-block:10px;border-top:1px solid var(--line)}.stack td{display:flow-root;border:0;padding:3px 16px;padding-inline-start:8em}.stack td::before{content:attr(data-l);float:inline-start;width:7.5em;margin-inline-start:-7.5em;color:var(--ink2)}.stack td:empty{display:none}.grid4{grid-template-columns:minmax(0,1fr)}}
+</style>
+<script>new MutationObserver(()=>{for(const c of document.querySelectorAll('.stack td:not([data-l])')){let i=0,p=c;while(p=p.previousElementSibling)i+=p.colSpan;c.dataset.l=c.closest('table').rows[0].cells[i]?.textContent||''}}).observe(document,{childList:true,subtree:true})</script>
+<div class="app">
+<aside>
+  <div class="logo"><svg viewBox="109.6 105.7 196.0 63.6" width="98" height="32" aria-label="هيلس"><path  fill-rule="evenodd" d="M 255.0,161.3 C 253.1,161.3 252.1,162.3 252.1,164.3 C 252.1,166.2 253.1,167.2 255.0,167.2 C 256.9,167.2 257.8,166.2 257.8,164.3 C 257.8,162.3 256.9,161.3 255.0,161.3"/><path  fill-rule="evenodd" d="M 246.8,161.3 C 244.9,161.3 243.9,162.3 243.9,164.3 C 243.9,166.2 244.9,167.2 246.8,167.2 C 248.7,167.2 249.6,166.2 249.6,164.3 C 249.6,162.3 248.7,161.3 246.8,161.3"/><path  fill-rule="evenodd" d="M 298.9,140.8 C 298.9,146.5 296.3,149.3 291.1,149.3 L 287.3,149.3 C 286.9,149.3 286.6,148.8 286.9,148.4 C 289.0,146.0 290.0,143.1 290.0,139.7 C 290.0,136.4 289.1,133.7 287.2,131.6 C 285.3,129.6 282.8,128.6 279.8,128.6 C 279.1,128.6 278.3,128.7 277.6,128.8 C 279.7,125.7 282.8,124.1 286.8,124.1 C 289.8,124.1 292.5,125.1 294.7,127.1 C 297.5,129.6 298.9,133.0 298.9,137.3 Z M 280.0,148.6 C 279.9,148.6 279.7,148.6 279.6,148.6 C 275.3,147.1 273.2,144.1 273.2,139.6 C 273.2,137.3 273.8,135.5 275.0,134.1 C 276.2,132.8 277.8,132.1 279.8,132.1 C 281.8,132.1 283.4,132.8 284.6,134.2 C 285.7,135.5 286.3,137.3 286.3,139.6 C 286.3,144.1 284.2,147.1 280.0,148.6 M 299.1,124.8 C 295.9,121.4 291.9,119.7 287.0,119.7 C 283.3,119.7 280.0,120.9 277.2,123.2 C 274.4,125.5 272.5,128.7 271.5,132.6 C 271.4,132.7 271.4,132.7 271.4,132.7 C 270.1,134.7 269.5,137.0 269.5,139.7 C 269.5,143.1 270.5,146.0 272.6,148.4 C 272.9,148.8 272.6,149.3 272.1,149.3 L 263.1,149.3 C 257.8,149.3 255.2,146.6 255.2,141.1 L 255.2,123.9 C 255.2,123.5 254.8,123.2 254.4,123.4 L 250.7,125.3 C 250.5,125.4 250.4,125.6 250.4,125.8 L 250.4,141.1 C 250.4,146.6 247.7,149.3 242.5,149.3 L 238.9,149.3 C 233.6,149.3 231.0,146.6 231.0,141.1 L 231.0,108.3 C 231.0,107.9 230.5,107.6 230.2,107.8 L 226.4,109.7 C 226.2,109.8 226.1,110.0 226.1,110.2 L 226.1,140.8 C 226.1,146.5 223.4,149.3 217.9,149.3 L 213.2,149.3 C 207.7,149.3 205.0,146.5 205.0,140.8 L 205.0,123.9 C 205.0,123.5 204.6,123.2 204.2,123.4 L 200.5,125.3 C 200.3,125.4 200.2,125.6 200.2,125.8 L 200.2,141.1 C 200.2,146.6 197.5,149.3 192.3,149.3 L 189.6,149.3 C 184.3,149.3 181.6,146.6 181.6,141.1 L 181.6,126.5 C 181.6,126.1 181.2,125.8 180.8,126.0 L 177.2,128.0 C 177.0,128.1 176.9,128.3 176.9,128.5 L 176.9,141.1 C 176.9,146.6 174.2,149.3 168.9,149.3 L 166.3,149.3 C 161.0,149.3 158.3,146.6 158.3,141.1 L 158.3,129.1 C 158.3,128.7 157.9,128.5 157.5,128.6 L 153.8,130.6 C 153.6,130.7 153.5,130.9 153.5,131.1 L 153.5,150.2 C 153.5,153.8 152.5,156.7 150.4,158.9 C 147.9,161.6 144.4,163.0 139.8,163.0 C 136.0,163.0 132.7,161.7 130.2,159.1 C 127.5,156.4 126.1,152.9 126.1,148.7 C 126.1,145.1 127.0,141.8 128.9,138.6 C 129.1,138.2 128.8,137.7 128.3,137.7 L 125.1,138.4 C 125.0,138.4 124.8,138.5 124.8,138.6 C 122.7,141.6 121.7,145.0 121.7,149.1 C 121.7,153.7 123.0,157.6 125.7,160.9 C 129.0,165.3 133.8,167.4 139.8,167.4 C 144.8,167.4 148.9,166.1 152.2,163.5 C 155.7,160.8 157.7,157.2 158.2,152.5 C 158.2,152.1 158.6,151.9 159.0,152.1 C 160.9,153.2 163.2,153.8 165.7,153.8 L 169.5,153.8 C 173.6,153.8 176.7,152.5 178.8,149.8 C 179.0,149.6 179.4,149.6 179.7,149.8 C 181.8,152.5 184.9,153.8 189.0,153.8 L 192.8,153.8 C 196.9,153.8 200.0,152.4 202.3,149.8 C 202.5,149.5 202.9,149.5 203.1,149.8 C 205.3,152.4 208.5,153.8 212.7,153.8 L 218.4,153.8 C 222.6,153.8 225.8,152.4 228.0,149.8 C 228.2,149.5 228.6,149.5 228.9,149.8 C 231.0,152.4 234.2,153.8 238.3,153.8 L 243.0,153.8 C 247.0,153.8 250.2,152.5 252.4,149.9 C 252.6,149.6 253.0,149.6 253.2,149.9 C 255.4,152.5 258.5,153.8 262.5,153.8 L 275.2,153.8 C 276.7,153.8 278.2,153.5 279.6,153.1 C 279.7,153.1 279.8,153.1 279.9,153.1 C 281.3,153.5 282.8,153.8 284.4,153.8 L 291.5,153.8 C 295.0,153.8 297.8,152.8 299.9,150.9 C 302.4,148.6 303.7,145.5 303.7,141.4 L 303.7,137.3 C 303.7,132.3 302.1,128.1 299.1,124.8"/><path  fill-rule="evenodd" d="M 115.0,129.4 C 116.5,129.4 117.7,130.6 117.7,132.1 C 117.7,133.6 116.5,134.8 115.0,134.8 C 113.5,134.8 112.3,133.6 112.3,132.1 C 112.3,130.6 113.5,129.4 115.0,129.4 M 115.0,135.5 C 116.9,135.5 118.4,134.0 118.4,132.1 C 118.4,130.2 116.9,128.7 115.0,128.7 C 113.1,128.7 111.6,130.2 111.6,132.1 C 111.6,134.0 113.1,135.5 115.0,135.5"/><path  fill-rule="evenodd" d="M 114.4,130.9 C 114.7,130.9 115.0,130.8 115.2,131.1 C 115.3,131.2 115.3,131.5 115.3,131.6 C 115.1,132.0 114.7,131.8 114.4,131.8 Z M 114.4,132.5 C 114.9,132.4 115.1,132.6 115.3,132.9 C 115.4,133.2 115.5,133.4 115.6,133.6 C 115.7,133.7 115.8,133.8 115.8,133.8 C 116.1,133.8 116.4,133.8 116.7,133.8 C 116.3,133.2 116.2,132.5 115.6,132.1 C 115.7,132.1 115.8,132.1 115.8,132.0 C 116.2,131.8 116.3,131.5 116.2,131.1 C 116.2,130.7 116.0,130.4 115.6,130.4 C 114.9,130.3 114.2,130.3 113.5,130.2 L 113.5,133.8 L 114.4,133.8 Z M 114.4,132.5"/></svg><i></i><svg viewBox="286.2 324.0 36.3 36.8" width="26" height="26" aria-hidden="true"><path  fill-rule="evenodd" d="M 300.7,333.0 C 300.6,333.0 300.6,333.0 300.6,333.0 C 299.1,333.0 297.7,333.6 296.7,334.7 C 294.7,336.8 294.8,340.3 296.9,342.4 L 303.9,349.4 C 303.9,349.4 304,349.4 304.0,349.4 L 309.3,344.0 C 312.1,341.3 312.4,336.9 310.2,333.9 C 310.1,333.8 310.1,333.8 310.0,333.8 L 309.3,334.6 C 308.0,335.9 305.8,335.9 304.5,334.6 C 303.5,333.6 302.1,333.0 300.7,333.0 M 300.7,328.4 L 300.6,328.4 C 297.9,328.4 295.3,329.5 293.4,331.4 C 289.6,335.3 289.7,341.7 293.6,345.7 L 303.9,355.9 C 303.9,355.9 304,355.9 304.0,355.9 L 315.8,344.0 C 318.9,341.0 318.9,336.0 315.9,333.0 C 315.5,332.5 314.9,332.1 314.3,332.0 C 313.5,331.8 312.7,331.9 312.0,332.2 C 312.0,332.2 312.0,332.2 312.0,332.3 C 313.4,334.1 314.1,336.3 314.0,338.6 C 314.0,341.4 312.8,344.0 310.8,346 L 304.8,351.9 C 304.3,352.4 303.5,352.4 303.0,351.9 L 295.2,344.1 C 292.1,341.0 292.1,336.1 295.0,333.0 C 296.4,331.5 298.4,330.6 300.5,330.6 C 302.7,330.6 304.7,331.4 306.2,332.9 C 306.6,333.3 307.2,333.3 307.6,332.9 L 308.4,332.1 C 308.4,332.0 308.4,332.0 308.4,332.0 L 307.7,331.3 C 305.9,329.4 303.3,328.4 300.7,328.4 M 303.9,358.8 C 303.6,358.8 303.3,358.7 303.1,358.5 L 291.9,347.4 C 287.1,342.5 287.0,334.6 291.7,329.7 C 294.1,327.3 297.2,326.0 300.6,326.0 C 303.9,326.0 307.1,327.2 309.4,329.6 L 310.2,330.4 C 310.2,330.4 310.3,330.4 310.3,330.4 C 311.7,329.5 313.4,329.2 315.1,329.7 C 316.1,330.0 317.0,330.6 317.7,331.3 C 321.6,335.3 321.5,341.8 317.5,345.7 L 304.8,358.5 C 304.5,358.7 304.2,358.8 303.9,358.8"/></svg></div>
+  <nav id="nav"></nav>
+  <div class="me"><div class="av">م</div><div>محمد الهاجري<small>المالك · صلاحيات كاملة</small></div></div>
+</aside>
+<main>
+
+<style>.bars{display:flex;align-items:flex-end;gap:8px;height:200px}.bars div{flex:1;background:var(--gm);border-radius:6px 6px 0 0;position:relative}.bars div:last-child{background:var(--g)}.bars div:hover::after{content:attr(data-v);position:absolute;top:-24px;inset-inline-start:50%;transform:translateX(50%);font-size:12px;font-weight:700;white-space:nowrap}
+.donut{width:170px;height:170px;border-radius:50%;background:conic-gradient(var(--g) 0 48%,var(--ink) 48% 80%,var(--gm) 80% 100%);display:grid;place-items:center;margin:8px auto}.donut div{width:110px;height:110px;border-radius:50%;background:var(--card);display:grid;place-items:center;text-align:center;font-weight:800;font-size:22px;line-height:1.1}.donut small{display:block;font-size:12px;color:var(--ink2);font-weight:500}
+.leg{display:flex;align-items:center;gap:8px;padding:4px 0}.leg i{width:10px;height:10px;border-radius:50%}.leg b{margin-inline-start:auto}</style>
+<section class="view" id="v-overview">
+  <div class="head"><div><h1>نظرة عامة</h1><p class="sample">بيانات تجريبية للعرض — ديسمبر 2026</p></div>
+  <div class="tools"><select class="sel" id="brf"><option>جميع الفروع</option><option>فرع الرياض</option><option>فرع الخرج 1</option><option>فرع الخرج 2</option></select><select class="sel"><option>هذا الشهر</option><option>آخر 7 أيام</option><option>آخر 90 يوم</option></select></div></div>
+  <div class="grid4" id="kpis"></div>
+  <div class="two"><div class="card"><div class="head" style="align-items:center"><h3>الخصومات اليومية — آخر 14 يوم</h3><span class="sample">ر.س</span></div><div class="bars" id="bars" style="margin-top:18px"></div><div style="display:flex;justify-content:space-between;color:var(--mut);font-size:12px;margin-top:6px"><span>4 ديسمبر</span><span>17 ديسمبر</span></div></div>
+  <div class="card"><h3>توزيع الاشتراكات</h3><div class="donut"><div>1,432<small>مشترك نشط</small></div></div><div class="leg"><i style="background:var(--g)"></i>PLUS<b>48%</b></div><div class="leg"><i style="background:var(--ink)"></i>BASIC<b>32%</b></div><div class="leg"><i style="background:var(--gm)"></i>ELITE<b>20%</b></div></div></div>
+  <div class="grid4" style="grid-template-columns:repeat(auto-fit,minmax(320px,1fr))">
+    <div class="card"><div class="head" style="align-items:center"><h3>تنتهي خلال 7 أيام</h3><a href="#expiring" style="color:var(--gd);font-weight:700;text-decoration:none">عرض الكل</a></div><table class="mini" style="margin-top:8px"><tbody id="ovx"></tbody></table></div>
+    <div class="card"><div class="head" style="align-items:center"><h3>مداخيل الفروع</h3><a href="#revenue" style="color:var(--gd);font-weight:700;text-decoration:none">التفاصيل</a></div><div class="hb" id="ovr" style="margin-top:14px"></div></div>
+    <div class="card"><div class="head" style="align-items:center"><h3>آخر العمليات</h3><a href="#ops" style="color:var(--gd);font-weight:700;text-decoration:none">عرض الكل</a></div><table class="mini" style="margin-top:8px"><tbody id="ovo"></tbody></table></div>
+  </div>
+</section>
+
+<style>.hb{display:flex;flex-direction:column;gap:12px}.hb div{display:grid;grid-template-columns:110px minmax(0,1fr) 120px;gap:12px;align-items:center}.hb i{display:block;height:26px;border-radius:8px;background:var(--g)}.hb i.k{background:var(--ink)}.hb i.m{background:var(--gm)}
+.chips{display:flex;gap:8px;flex-wrap:wrap}.chip{height:38px;border-radius:99px;border:1px solid var(--line);background:var(--card);padding:0 16px;cursor:pointer;font-weight:500}.chip.on{background:var(--ink);color:var(--bg);border-color:var(--ink)}
+.mini td{padding:10px 12px}</style>
+<section class="view" id="v-revenue">
+  <div class="head"><div><h1>مداخيل الفروع</h1><p class="sample">بيانات تجريبية — ديسمبر 2026 حتى تاريخه</p></div>
+  <div class="tools"><select class="sel" id="rvm"><option value="1">هذا الشهر</option><option value="0.93">الشهر الماضي</option><option value="2.8">آخر 3 أشهر</option></select><button class="btn dark" data-toast="تم تجهيز تقرير المداخيل (نموذج)">تصدير Excel</button></div></div>
+  <div class="grid4" id="rvk"></div>
+  <div class="two"><div class="card"><h3>المحصّل نقداً حسب الفرع</h3><p class="sample" style="margin-bottom:14px">مبيعات الاشتراكات المدفوعة فعلياً في كل فرع</p><div class="hb" id="rvb"></div></div>
+  <div class="card"><h3>طرق الدفع</h3><div class="hb" id="rvp" style="margin-top:14px"></div></div></div>
+  <div class="tbl scroll"><table class="stack"><thead><tr><th>الفرع</th><th>اشتراكات مباعة</th><th>المحصّل نقداً</th><th>الاستهلاك في الفرع</th><th>مستحق له من فروع أخرى</th><th>مستحق عليه لفروع أخرى</th><th>صافي التسوية</th><th>الرصيد القائم المرتبط</th></tr></thead><tbody id="rvt"></tbody></table></div>
+  <div class="note b">«المحصّل» هو المال الداخل لحساب الفرع. «الاستهلاك» هو قيمة الوجبات المصروفة من الرصيد. الفرق بين الفروع يُسوّى حسب أساس التسوية المعتمد.</div>
+</section>
+
+<section class="view" id="v-subs">
+  <div class="head"><div><h1>الاشتراكات</h1><p>كل اشتراك مباع بشروطه وقت البيع</p></div><input class="search" id="sq" placeholder="بحث بالعميل أو رقم الإيصال" aria-label="بحث في الاشتراكات"></div>
+  <div class="chips" id="sch"></div>
+  <div class="tbl scroll"><table class="stack"><thead><tr><th>الإيصال</th><th>العميل</th><th>الباقة</th><th>المدفوع</th><th>الرصيد الممنوح</th><th>المتبقي</th><th>البداية</th><th>الانتهاء</th><th>فرع البيع</th><th>الدفع</th><th>الحالة</th></tr></thead><tbody id="stb2"></tbody></table></div>
+</section>
+
+<section class="view" id="v-expiring">
+  <div class="head"><div><h1>اشتراكات تنتهي قريباً</h1><p>تابعهم قبل ما يضيع رصيدهم — أرسل تذكير أو تواصل معهم</p></div><button class="btn" id="remall">إرسال تذكير للكل</button></div>
+  <div class="chips" id="xch"></div>
+  <div class="grid4" id="xk"></div>
+  <div class="tbl scroll"><table class="stack"><thead><tr><th>العميل</th><th>الجوال</th><th>الباقة</th><th>الرصيد المتبقي</th><th>تاريخ الانتهاء</th><th>المتبقي</th><th>الفرع</th><th>آخر تذكير</th><th></th></tr></thead><tbody id="xtb"></tbody></table></div>
+</section>
+
+<section class="view" id="v-ops">
+  <div class="head"><div><h1>العمليات</h1><p>كل حركات المحفظة في كل الفروع · لا يمكن حذفها</p></div>
+  <div class="tools"><input class="search" id="oq" placeholder="بحث بالمرجع أو العميل" aria-label="بحث في العمليات"><select class="sel" id="ot"><option value="">كل الأنواع</option><option>خصم</option><option>شحن</option><option>عكس</option><option>استرداد</option><option>انتهاء</option></select><select class="sel" id="ob"><option value="">كل الفروع</option><option>الرياض</option><option>الخرج 1</option><option>الخرج 2</option></select></div></div>
+  <div class="grid4" id="ok"></div>
+  <div class="tbl scroll"><table class="stack"><thead><tr><th>المرجع</th><th>الوقت</th><th>النوع</th><th>العميل</th><th>الفرع</th><th>الموظف</th><th>المبلغ</th><th>الرصيد بعد</th><th>الحالة</th></tr></thead><tbody id="otb"></tbody></table></div>
+</section>
+
+<section class="view" id="v-devices">
+  <div class="head"><div><h1>أجهزة الكاشير</h1><p>الخصم مسموح فقط من الأجهزة المسجلة والمفعّلة</p></div><button class="btn" id="adddev">+ تسجيل جهاز جديد</button></div>
+  <div class="note g" id="pair" hidden>رمز ربط الجهاز الجديد: <b style="font-size:20px;letter-spacing:4px" id="pcode"></b> — أدخله في التطبيق من جهاز الفرع خلال 10 دقائق.</div>
+  <div class="tbl scroll"><table class="stack"><thead><tr><th>الجهاز</th><th>الفرع</th><th>سجّله</th><th>آخر نشاط</th><th>عمليات اليوم</th><th>مفعّل</th></tr></thead><tbody id="dtb"></tbody></table></div>
+</section>
+
+<section class="view" id="v-customers">
+  <div class="head"><div><h1>العملاء</h1><p>اضغط على أي عميل لعرض دفتر محفظته</p></div>
+  <div class="tools"><input class="search" id="q" placeholder="بحث بالاسم أو الجوال" aria-label="بحث"><select class="sel" id="st"><option value="">كل الحالات</option><option>نشط</option><option>ينتهي قريباً</option><option>منتهي</option><option>مجمّد</option><option>موقوف</option><option>بدون اشتراك</option></select><button class="btn out" data-toast="تم تجهيز ملف Excel (نموذج)">تصدير Excel</button></div></div>
+  <div class="tbl scroll"><table class="stack"><thead><tr><th>العميل</th><th>الجوال</th><th>الباقة</th><th>الرصيد</th><th>ينتهي</th><th>فرع الاشتراك</th><th>الحالة</th></tr></thead><tbody id="ctb"></tbody></table></div>
+  <p class="sample">أسماء وأرقام تجريبية</p>
+</section>
+
+<section class="view" id="v-customer">
+  <div class="head"><div style="display:flex;gap:14px;align-items:center"><div class="av" style="width:56px;height:56px;font-size:22px" id="cav"></div><div><h1 id="cname"></h1><p id="cmeta"></p></div></div>
+  <div class="tools"><a class="btn out" href="#customers" style="display:grid;place-items:center;text-decoration:none">رجوع للعملاء</a><button class="btn out" id="freeze">تجميد الاشتراك</button><button class="btn danger" id="suspend">إيقاف الحساب</button><button class="btn dark" data-toast="تم إنشاء طلب تسوية موثقة">طلب تسوية موثقة</button></div></div>
+  <div class="two"><div class="card"><div class="head" style="align-items:center"><h3>دفتر المحفظة</h3><span class="sample">الرصيد ناتج عن الحركات · لا تعديل مباشر</span></div><div class="tbl scroll" style="margin-top:12px;border:0"><table class="stack"><thead><tr><th>الحركة</th><th>المرجع والفرع</th><th>المبلغ</th><th>الرصيد بعد</th></tr></thead><tbody id="ledger"></tbody></table></div></div>
+  <div style="display:flex;flex-direction:column;gap:14px"><div class="card" style="background:var(--side);color:#fff;border:0"><small style="color:#8F8B8C">الرصيد المتاح</small><div style="font-size:34px;font-weight:800;color:var(--g)" id="cbal"></div><div class="kv" style="color:#fff"><span style="color:#ccc">مدفوع</span><b id="cpaid"></b></div><div class="kv"><span style="color:#ccc">إضافي</span><b id="cbonus" style="color:#fff"></b></div></div>
+  <div class="card" id="csub"></div></div></div>
+</section>
+
+<section class="view" id="v-approvals">
+  <div class="head"><div><h1>الاعتمادات</h1><p>طلبات عكس الخصم والاسترداد بانتظار قرارك</p></div></div>
+  <div id="apl" style="display:flex;flex-direction:column;gap:12px"></div>
+</section>
+
+<section class="view" id="v-branches">
+  <div class="head"><div><h1>الفروع</h1><p>إضافة فرع بدون أي تعديل برمجي</p></div><button class="btn" data-toast="نموذج إضافة فرع (عرض)">+ إضافة فرع</button></div>
+  <div class="grid4" style="grid-template-columns:repeat(auto-fill,minmax(280px,1fr))" id="brl"></div>
+  <div class="note b">تعطيل الفرع يوقف الخصم والتسجيل فيه فوراً، ويبقى سجله وتقاريره متاحة.</div>
+</section>
+
+<section class="view" id="v-prices">
+  <div class="head"><div><h1>الأصناف والأسعار</h1><p>لكل فرع قائمة أسعار مستقلة — عدّل السعر واضغط حفظ</p></div><div class="tools"><button class="btn" id="savep">حفظ الأسعار</button></div></div>
+  <div class="note a">يُحفظ سعر كل عملية تاريخياً — تحديث القائمة لا يغيّر العمليات السابقة.</div>
+  <div class="tbl scroll"><table><thead><tr><th>الصنف</th><th>التصنيف</th><th>فرع الرياض</th><th>فرع الخرج 1</th><th>فرع الخرج 2</th><th>متاح</th></tr></thead><tbody id="ptb"></tbody></table></div>
+</section>
+
+<section class="view" id="v-packages">
+  <div class="head"><div><h1>الباقات</h1><p>التعديل ينشئ نسخة جديدة · الاشتراكات المباعة لا تتغير</p></div><button class="btn" data-toast="نموذج باقة جديدة (عرض)">+ باقة جديدة</button></div>
+  <div class="grid4" id="pkl"></div>
+</section>
+
+<section class="view" id="v-staff">
+  <div class="head"><div><h1>الموظفون والصلاحيات</h1><p>لا حسابات مشتركة · الصلاحيات تُطبّق على الخادم</p></div><button class="btn" data-toast="نموذج إضافة موظف (عرض)">+ إضافة موظف</button></div>
+  <div class="tbl scroll"><table class="stack"><thead><tr><th>الموظف</th><th>الرقم</th><th>الفرع</th><th>الدور</th><th>آخر دخول</th><th>مفعّل</th></tr></thead><tbody id="stb"></tbody></table></div>
+  <h2>مصفوفة الصلاحيات</h2>
+  <div class="tbl scroll"><table><thead><tr><th>الصلاحية</th><th>المالك</th><th>مدير فرع</th><th>كاشير</th><th>محاسب</th></tr></thead><tbody id="mtb"></tbody></table></div>
+</section>
+
+<section class="view" id="v-campaigns">
+  <div class="head"><div><h1>الحملات والإشعارات</h1><p>تُرسل فقط للموافقين على الإشعارات</p></div></div>
+  <div class="two"><div class="card" style="display:flex;flex-direction:column;gap:14px">
+    <label>نوع الحملة<select class="sel" id="ctype" style="width:100%;margin-top:6px"><option>قرب الانتهاء (قبل 7 أيام)</option><option>بعد الانتهاء (خلال المهلة)</option><option>عرض موسمي</option></select></label>
+    <label>الفرع<select class="sel" style="width:100%;margin-top:6px"><option>جميع الفروع</option><option>فرع الرياض</option><option>فرع الخرج 1</option><option>فرع الخرج 2</option></select></label>
+    <label>العنوان<input class="sel" id="ctitle" style="width:100%;margin-top:6px;font-size:16px" value="باقي 7 أيام على اشتراكك"></label>
+    <label>النص<input class="sel" id="cbody" style="width:100%;margin-top:6px;font-size:16px" value="جدّد باقتك قبل الانتهاء وخذ رصيد إضافي يصل 500 ر.س."></label>
+    <div class="note g">عدد المستهدفين: <b>186 عميل</b></div>
+    <div class="tools"><button class="btn" data-toast="أُرسلت الحملة لاعتماد التسويق">إرسال لاعتماد التسويق</button><button class="btn out" data-toast="حُفظت كمسودة">حفظ كمسودة</button></div></div>
+  <div class="card" style="background:var(--side);border:0"><p style="color:#8F8B8C;margin-bottom:12px">معاينة الإشعار</p><div style="background:#fff;color:#231F20;border-radius:16px;padding:14px"><small style="color:#8F8B8C">هيلس · الآن</small><div style="font-weight:700" id="ptitle"></div><div style="font-size:14px;color:#5B5758" id="pbody"></div></div></div></div>
+</section>
+
+<section class="view" id="v-reports">
+  <div class="head"><div><h1>التقارير والتسويات</h1><p>تقارير تشغيلية — ليست قيداً محاسبياً نهائياً</p></div><button class="btn dark" data-toast="تم تجهيز التصدير (نموذج)">تصدير Excel / CSV</button></div>
+  <div class="grid4" id="rpl"></div>
+  <div class="head" style="align-items:center"><h2>تسوية بين الفروع — توزيع نسبي</h2><span class="badge b-a">أساس التسوية: القيمة المدفوعة (مقترح)</span></div>
+  <div class="tbl scroll"><table class="stack"><thead><tr><th>فرع البيع ← فرع الاستخدام</th><th>القيمة الاسمية</th><th>المدفوع</th><th>الإضافي</th><th>الاسترجاعات</th><th>صافي التسوية</th></tr></thead><tbody id="stl"></tbody></table></div>
+  <div class="card" style="display:flex;justify-content:space-between;gap:14px;flex-wrap:wrap;align-items:center"><div><h3>معادلة المطابقة اليومية</h3><p style="color:var(--ink2)">رصيد البداية + الشحن + العكس − الخصم − الانتهاء = رصيد النهاية</p></div><span class="badge b-g">متطابق ✓ · 17 ديسمبر</span></div>
+</section>
+
+<section class="view" id="v-audit">
+  <div class="head"><div><h1>سجل التدقيق</h1><p>غير قابل للحذف من الواجهة</p></div><input class="search" id="aq" placeholder="بحث في السجل" aria-label="بحث في السجل"></div>
+  <div class="tbl scroll"><table class="stack"><thead><tr><th>الإجراء</th><th>بواسطة</th><th>الوقت</th><th>قبل</th><th>بعد</th><th>السبب</th></tr></thead><tbody id="atb"></tbody></table></div>
+</section>
+
+<section class="view" id="v-settings">
+  <div class="head"><div><h1>الإعدادات والسياسات</h1><p>قرارات تشغيلية تحتاج اعتماد المالك والمحاسب</p></div><button class="btn" data-toast="تم حفظ الإعدادات">حفظ التغييرات</button></div>
+  <div class="two" style="grid-template-columns:repeat(auto-fit,minmax(320px,1fr))"><div class="card" id="set1"></div><div class="card" id="set2"></div></div>
+</section>
+
+<div class="toast" id="toast" role="status"></div>
+</main>
+</div>
+
+<script>
+{
+const $=s=>document.querySelector(s);
+const ic={home:'<path d="M3 10.5 12 3l9 7.5"/><path d="M5 9.5V21h14V9.5"/>',users:'<circle cx="9" cy="8" r="4"/><path d="M2 21c0-4 3-6 7-6s7 2 7 6"/><path d="M16 4a4 4 0 0 1 0 8M22 21c0-3-2-5-4-5.5"/>',undo:'<path d="M9 14 4 9l5-5"/><path d="M4 9h11a5 5 0 0 1 0 10h-3"/>',store:'<path d="M3 9 5 4h14l2 5"/><path d="M3 9h18v1a3 3 0 0 1-6 0 3 3 0 0 1-6 0 3 3 0 0 1-6 0z"/><path d="M5 13v8h14v-8"/>',meal:'<path d="M7 3v8M4 3v5a3 3 0 0 0 6 0V3M7 11v10M17 3c-2 2-3 4-3 7h3v11"/>',layers:'<path d="m12 2 9 5-9 5-9-5 9-5z"/><path d="m3 12 9 5 9-5"/><path d="m3 17 9 5 9-5"/>',shield:'<path d="M12 3 4 6v6c0 5 3.5 8 8 9 4.5-1 8-4 8-9V6z"/><path d="m9 12 2 2 4-4"/>',mega:'<path d="M3 11v3l13 5V6L3 11z"/><path d="M7 14v5h3M19 9a3 3 0 0 1 0 6"/>',chart:'<path d="M3 3v18h18"/><path d="m7 15 4-4 3 3 5-6"/>',hist:'<path d="M3 12a9 9 0 1 0 3-6.7L3 8"/><path d="M3 3v5h5M12 7v5l3 2"/>',set:'<path d="M4 6h9M17 6h3M4 12h3M11 12h9M4 18h11M19 18h1"/><circle cx="15" cy="6" r="2"/><circle cx="9" cy="12" r="2"/><circle cx="17" cy="18" r="2"/>',cash:'<rect x="2" y="6" width="20" height="12" rx="2"/><circle cx="12" cy="12" r="2.5"/>',gift:'<rect x="3" y="8" width="18" height="4" rx="1"/><path d="M12 8v13M5 12v9h14v-9"/>',wallet:'<path d="M19 7V5a2 2 0 0 0-2-2H5a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h16V7H5"/>',clock:'<circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/>',list:'<path d="M9 6h12M9 12h12M9 18h12M4 6h.01M4 12h.01M4 18h.01"/>',rec:'<path d="M5 3h14v18l-3-2-2 2-2-2-2 2-2-2-3 2z"/><path d="M9 8h6M9 12h6"/>',tab:'<rect x="4" y="2" width="16" height="20" rx="2"/><path d="M11 18h2"/>',alert:'<circle cx="12" cy="12" r="9"/><path d="M12 8v5M12 16h.01"/>'};
+const svg=k=>`<svg viewBox="0 0 24 24">${ic[k]}</svg>`;
+const esc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const fmt=n=>n.toLocaleString('en-US',{minimumFractionDigits:2,maximumFractionDigits:2});
+const toast=m=>{const t=$('#toast');t.textContent=m;t.classList.add('on');clearTimeout(t._h);t._h=setTimeout(()=>t.classList.remove('on'),2200)};
+const NAV=[['overview','home','الرئيسية'],['revenue','cash','مداخيل الفروع'],['customers','users','العملاء'],['subs','wallet','الاشتراكات'],['expiring','clock','تنتهي قريباً'],['ops','list','العمليات'],['approvals','undo','الاعتمادات'],['branches','store','الفروع'],['devices','tab','أجهزة الكاشير'],['prices','meal','الأصناف والأسعار'],['packages','layers','الباقات'],['staff','shield','الموظفون والصلاحيات'],['campaigns','mega','الحملات'],['reports','chart','التقارير والتسويات'],['audit','hist','سجل التدقيق'],['settings','set','الإعدادات']];
+const tone={'نشط':'b-g','ينتهي قريباً':'b-a','منتهي':'b-r','مجمّد':'b-b','بدون اشتراك':'b-x','موقوف':'b-k'};
+const C=[
+ {id:1,n:'عبدالله محمد',ph:'0559•••917',p:'PLUS',b:818,e:'14 يناير 2027',br:'الخرج 1',s:'نشط'},
+ {id:2,n:'سارة العتيبي',ph:'0551•••567',p:'PLUS',b:1200,e:'31 يناير 2027',br:'الرياض',s:'نشط'},
+ {id:3,n:'فهد الرشيد',ph:'0563•••210',p:'ELITE',b:1906,e:'2 فبراير 2027',br:'الرياض',s:'نشط'},
+ {id:4,n:'نورة الفهد',ph:'0548•••033',p:'BASIC',b:120,e:'21 ديسمبر 2026',br:'الخرج 2',s:'ينتهي قريباً'},
+ {id:5,n:'ماجد العنزي',ph:'0532•••778',p:'BASIC',b:0,e:'12 ديسمبر 2026',br:'الخرج 1',s:'منتهي'},
+ {id:6,n:'ريم القحطاني',ph:'0590•••145',p:'PLUS',b:640,e:'5 يناير 2027',br:'الرياض',s:'مجمّد'},
+ {id:7,n:'خالد الدوسري',ph:'0507•••902',p:'—',b:0,e:'—',br:'الرياض',s:'بدون اشتراك'},
+ {id:8,n:'هيفاء الشمري',ph:'0544•••381',p:'ELITE',b:2210,e:'20 فبراير 2027',br:'الخرج 1',s:'نشط'},
+ {id:9,n:'تركي البقمي',ph:'0566•••420',p:'PLUS',b:310,e:'19 ديسمبر 2026',br:'الرياض',s:'ينتهي قريباً'},
+ {id:10,n:'منيرة الزهراني',ph:'0509•••663',p:'BASIC',b:95,e:'23 ديسمبر 2026',br:'الخرج 1',s:'ينتهي قريباً'},
+ {id:11,n:'بدر السهلي',ph:'0538•••117',p:'PLUS',b:0,e:'—',br:'الخرج 2',s:'موقوف'},
+ {id:12,n:'عبير الحارثي',ph:'0582•••954',p:'ELITE',b:1450,e:'28 ديسمبر 2026',br:'الرياض',s:'نشط'}];
+let AP=[
+ {id:'RV-2026-0032',t:'عكس خصم',who:'أحمد السالم · فرع الرياض',c:'عبدالله محمد',a:27,why:'ألغى العميل الطلب قبل التحضير',split:'22.50 مدفوع · 4.50 إضافي'},
+ {id:'RF-2026-0007',t:'استرداد نقدي',who:'سلمى الحربي · فرع الخرج 1',c:'نورة الفهد',a:750,why:'انتقال العميل لمدينة أخرى',split:'سقف المدفوع المتبقي · الإضافي لا يُصرف'}];
+const BR=[{n:'فرع الرياض',c:'الرياض · حي الملقا',e:6,s:'118,400',on:true},{n:'فرع الخرج 1',c:'الخرج · طريق الملك عبدالعزيز',e:4,s:'86,200',on:true},{n:'فرع الخرج 2',c:'الخرج · حي الخالدية',e:3,s:'43,400',on:true},{n:'فرع جدة (قريباً)',c:'جدة · حي الشاطئ',e:0,s:'—',on:false}];
+const PR=[['طبق دجاج مشوي','أطباق',27,25,25,1],['سلمون مشوي','أطباق',39,37,37,1],['ربيان بالخضار','أطباق',35,33,33,1],['لحم بالخضار','أطباق',33,31,31,1],['سلطة كينوا','سلطات',25,24,24,1],['سلطة سيزر دجاج','سلطات',22,21,21,1],['بول بروتين','أطباق',29,28,28,1],['عصير أخضر','عصائر',14,13,13,1],['شوفان بالتوت','إفطار',18,0,17,0]];
+const PK=[['PLUS','v3','1,000','1,200',45,'نشطة','b-g',1],['BASIC','v2','500','570',30,'نشطة','b-g'],['ELITE','v2','2,000','2,500',60,'نشطة','b-g'],['عرض رمضان','v1','800','1,000',30,'مجدولة','b-b']];
+const ST=[['أحمد السالم','EMP-0142','الرياض','كاشير','اليوم 9:02 ص',1],['خالد المطيري','EMP-0107','الرياض','مدير فرع','اليوم 8:45 ص',1],['سلمى الحربي','EMP-0155','الخرج 1','كاشير','أمس 6:10 م',1],['ليلى السبيعي','EMP-0099','جميع الفروع','محاسب','أمس 2:30 م',1],['يوسف العمر','EMP-0131','الخرج 2','كاشير','منذ 32 يوم',0]];
+const MX=[['الخصم وتسجيل الاشتراكات',1,1,1,0],['طلب عكس عملية',1,1,1,0],['اعتماد العكس والاسترداد',1,1,0,0],['إدارة الأسعار والفروع',1,0,0,0],['التقارير والتسويات',1,1,0,1],['إدارة المستخدمين',1,0,0,0],['سجل التدقيق',1,0,0,1]];
+let AU=[['تعديل سعر · سلطة كينوا (الخرج 1)','محمد · مالك','17 ديس 9:12 ص','25.00','24.00','تحديث قائمة الأسعار'],['اعتماد عكس RV-0031','خالد · مدير فرع','16 ديس 11:20 ص','820.00','845.00','خصم خاطئ — إلغاء طلب'],['تجميد اشتراك · ريم القحطاني','محمد · مالك','15 ديس 4:05 م','نشط','مجمّد','سفر — طلب العميل'],['تعطيل موظف · يوسف العمر','محمد · مالك','14 ديس 10:00 ص','نشط','معطّل','انتهاء العقد'],['نسخة باقة PLUS v3','محمد · مالك','1 ديس 8:30 ص','v2','v3','تحديث الرصيد الإضافي'],['محاولة دخول فرع غير مصرح','سلمى · كاشير','30 نوف 7:41 م','—','مرفوض','—']];
+const tg=(on,id)=>`<button class="tg" aria-pressed="${!!on}" aria-label="تفعيل" ${id?`data-id="${id}"`:''}></button>`;
+
+$('#nav').innerHTML=NAV.map(([h,i,t])=>`<a href="#${h}" data-v="${h}">${svg(i)}${t}${h==='approvals'?`<b id="apn">${AP.length}</b>`:h==='expiring'?`<b id="xpn"></b>`:''}</a>`).join('');
+// ---- revenue
+const RV=[['الرياض',58,128400,121650,9830,8640],['الخرج 1',44,96800,52300,8640,12420],['الخرج 2',21,42800,31900,1980,3105]];
+const drawRV=()=>{const m=+$('#rvm').value;const r=RV.map(x=>[x[0],Math.round(x[1]*m),x[2]*m,x[3]*m,x[4]*m,x[5]*m]);const tot=k=>r.reduce((a,x)=>a+x[k],0);const mx=Math.max(...r.map(x=>x[2]));
+ $('#rvk').innerHTML=[['cash','إجمالي المحصّل',fmt(tot(2))+' ر.س'],['meal','إجمالي الاستهلاك',fmt(tot(3))+' ر.س'],['wallet','اشتراكات مباعة',tot(1)],['store','أعلى فرع تحصيلاً',r.slice().sort((a,b)=>b[2]-a[2])[0][0]]].map(([i,t,v])=>`<div class="card kpi"><div class="top"><div class="ic">${svg(i)}</div></div><small>${t}</small><strong>${v}</strong></div>`).join('');
+ $('#rvb').innerHTML=r.map((x,i)=>`<div><b>${x[0]}</b><i class="${['','k','m'][i]}" style="width:${x[2]/mx*100}%"></i><span class="num">${fmt(x[2])}</span></div>`).join('');
+ $('#rvp').innerHTML=[['شبكة / مدى',62],['نقداً',24],['Apple Pay',14]].map(([t,p],i)=>`<div><b>${t}</b><i class="${['','k','m'][i]}" style="width:${p}%"></i><span class="num">${p}%</span></div>`).join('');
+ $('#rvt').innerHTML=r.map(x=>{const net=x[4]-x[5];return`<tr><td><b>فرع ${x[0]}</b></td><td class="num">${x[1]}</td><td class="num">${fmt(x[2])}</td><td class="num">${fmt(x[3])}</td><td class="num" style="color:var(--gd)">+ ${fmt(x[4])}</td><td class="num" style="color:var(--red)">− ${fmt(x[5])}</td><td class="num" style="color:${net>=0?'var(--gd)':'var(--red)'}">${net>=0?'+ ':'− '}${fmt(Math.abs(net))}</td><td class="num">${fmt(x[2]*1.2-x[3])}</td></tr>`}).join('');
+ $('#ovr').innerHTML=r.map((x,i)=>`<div><b>${x[0]}</b><i class="${['','k','m'][i]}" style="width:${x[2]/mx*100}%"></i><span class="num">${fmt(x[2])}</span></div>`).join('')};
+$('#rvm').addEventListener('change',drawRV);
+// ---- subscriptions
+const SB=[['RC-00931','هيفاء الشمري','ELITE v2',2000,2500,2210,'5 ديسمبر','20 فبراير','الخرج 1','شبكة','نشط'],['RC-00921','سارة العتيبي','PLUS v3',1000,1200,1200,'17 ديسمبر','31 يناير','الرياض','شبكة','نشط'],['RC-00917','عبدالله محمد','PLUS v3',1000,1200,818,'1 ديسمبر','14 يناير','الخرج 1','شبكة','نشط'],['RC-00902','فهد الرشيد','ELITE v2',2000,2500,1906,'4 ديسمبر','2 فبراير','الرياض','Apple Pay','نشط'],['RC-00880','عبير الحارثي','ELITE v2',2000,2500,1450,'29 أكتوبر','28 ديسمبر','الرياض','نقداً','نشط'],['RC-00861','ريم القحطاني','PLUS v3',1000,1200,640,'21 نوفمبر','5 يناير','الرياض','شبكة','مجمّد'],['RC-00855','تركي البقمي','PLUS v3',1000,1200,310,'4 نوفمبر','19 ديسمبر','الرياض','نقداً','ينتهي قريباً'],['RC-00840','منيرة الزهراني','BASIC v2',500,570,95,'23 نوفمبر','23 ديسمبر','الخرج 1','شبكة','ينتهي قريباً'],['RC-00838','نورة الفهد','BASIC v2',500,570,120,'21 نوفمبر','21 ديسمبر','الخرج 2','نقداً','ينتهي قريباً'],['RC-00791','ماجد العنزي','BASIC v2',500,570,0,'12 نوفمبر','12 ديسمبر','الخرج 1','نقداً','منتهي']];
+let sF='الكل';const SC=['الكل','نشط','ينتهي قريباً','مجمّد','منتهي'];
+const drawSB=()=>{$('#sch').innerHTML=SC.map(c=>`<button class="chip ${c===sF?'on':''}" data-sf="${c}">${c} (${c==='الكل'?SB.length:SB.filter(s=>s[10]===c).length})</button>`).join('');const q=$('#sq').value.trim();
+ $('#stb2').innerHTML=SB.filter(s=>(sF==='الكل'||s[10]===sF)&&(!q||s[0].includes(q)||s[1].includes(q))).map(s=>`<tr><td>${s[0]}</td><td><b>${s[1]}</b></td><td>${s[2]}</td><td class="num">${fmt(s[3])}</td><td class="num">${fmt(s[4])}</td><td class="num" style="color:var(--gd)">${fmt(s[5])}</td><td>${s[6]}</td><td>${s[7]}</td><td>${s[8]}</td><td>${s[9]}</td><td><span class="badge ${tone[s[10]]}">${s[10]}</span></td></tr>`).join('')};
+$('#sch').addEventListener('click',e=>{if(e.target.dataset.sf){sF=e.target.dataset.sf;drawSB()}});$('#sq').addEventListener('input',drawSB);
+// ---- expiring
+const XP=[['تركي البقمي','0566•••420','PLUS',310,'19 ديسمبر',2,'الرياض',''],['نورة الفهد','0548•••033','BASIC',120,'21 ديسمبر',4,'الخرج 2','أمس'],['منيرة الزهراني','0509•••663','BASIC',95,'23 ديسمبر',6,'الخرج 1',''],['عبير الحارثي','0582•••954','ELITE',1450,'28 ديسمبر',11,'الرياض',''],['سلطان الغامدي','0571•••208','PLUS',540,'30 ديسمبر',13,'الخرج 1',''],['لمى العتيبي','0593•••771','BASIC',210,'3 يناير',17,'الرياض',''],['ريم القحطاني','0590•••145','PLUS',640,'5 يناير',19,'الرياض',''],['ناصر القرني','0550•••336','ELITE',980,'12 يناير',26,'الخرج 2','']];
+let xD=7;
+const drawXP=()=>{const L=XP.filter(x=>x[5]<=xD);$('#xpn').textContent=XP.filter(x=>x[5]<=7).length;
+ $('#xch').innerHTML=[7,14,30].map(d=>`<button class="chip ${d===xD?'on':''}" data-xd="${d}">خلال ${d} يوم (${XP.filter(x=>x[5]<=d).length})</button>`).join('');
+ $('#xk').innerHTML=[['users','عدد المشتركين',L.length],['wallet','رصيد معرّض للانتهاء',fmt(L.reduce((a,x)=>a+x[3],0))+' ر.س'],['clock','أقرب انتهاء',L.length?L[0][5]+' يوم':'—'],['mega','تم تذكيرهم',L.filter(x=>x[7]).length]].map(([i,t,v])=>`<div class="card kpi"><div class="top"><div class="ic">${svg(i)}</div></div><small>${t}</small><strong>${v}</strong></div>`).join('');
+ $('#xtb').innerHTML=L.map((x,i)=>`<tr><td><b>${x[0]}</b></td><td>${x[1]}</td><td>${x[2]}</td><td class="num">${fmt(x[3])}</td><td>${x[4]}</td><td><span class="badge ${x[5]<=3?'b-r':x[5]<=7?'b-a':'b-x'}">${x[5]} يوم</span></td><td>${x[6]}</td><td style="color:var(--ink2)">${x[7]||'—'}</td><td><button class="btn soft" style="height:36px" data-rem="${XP.indexOf(x)}">تذكير</button></td></tr>`).join('')||'<tr><td colspan="9" style="text-align:center;color:var(--mut)">لا يوجد</td></tr>';
+ $('#ovx').innerHTML=XP.filter(x=>x[5]<=7).map(x=>`<tr><td><b>${x[0]}</b><div style="color:var(--ink2);font-size:13px">${x[2]} · ${fmt(x[3])} ر.س</div></td><td style="text-align:end"><span class="badge ${x[5]<=3?'b-r':'b-a'}">${x[5]} يوم</span></td></tr>`).join('')};
+$('#xch').addEventListener('click',e=>{if(e.target.dataset.xd){xD=+e.target.dataset.xd;drawXP()}});
+$('#xtb').addEventListener('click',e=>{const i=e.target.dataset.rem;if(i==null)return;XP[i][7]='الآن';drawXP();toast('تم إرسال تذكير إلى '+XP[i][0])});
+$('#remall').addEventListener('click',()=>{const L=XP.filter(x=>x[5]<=xD);L.forEach(x=>x[7]='الآن');drawXP();AU.unshift([`حملة تذكير قرب الانتهاء (${L.length} عميل)`,'محمد · مالك','الآن','—','مرسلة','تذكير خلال '+xD+' يوم']);drawA();toast(`تم إرسال تذكير إلى ${L.length} عميل`)});
+// ---- operations
+const OP=[['TX-118762','اليوم 1:42 م','خصم','عبدالله محمد','الرياض','أحمد',-55,790,'ناجحة'],['RC-00921','اليوم 1:35 م','شحن','سارة العتيبي','الرياض','أحمد',1200,1200,'ناجحة'],['TX-118755','اليوم 1:20 م','خصم','هيفاء الشمري','الخرج 1','سلمى',-39,2210,'ناجحة'],['TX-118734','اليوم 1:30 م','خصم','عبدالله محمد','الرياض','أحمد',-27,845,'ناجحة'],['RV-0031','اليوم 11:05 ص','عكس','نورة الفهد','الخرج 1','سلمى',25,120,'معتمدة'],['TX-118710','اليوم 10:51 ص','خصم','فهد الرشيد','الرياض','خالد',-54,1906,'ناجحة'],['TX-118701','اليوم 10:40 ص','خصم','تركي البقمي','الرياض','أحمد',-27,310,'ناجحة'],['TX-118690','اليوم 10:31 ص','خصم','—','الخرج 2','يوسف',-27,0,'مرفوضة'],['RF-0006','أمس 5:10 م','استرداد','ريم ع.','الخرج 2','خالد',-450,0,'معتمدة'],['EX-0412','أمس 12:00 ص','انتهاء','ماجد العنزي','الخرج 1','آلي',-80,0,'منفذة']];
+const ot={'خصم':'b-x','شحن':'b-g','عكس':'b-b','استرداد':'b-a','انتهاء':'b-r'};
+const drawOP=()=>{const q=$('#oq').value.trim(),t=$('#ot').value,b=$('#ob').value;const L=OP.filter(o=>(!q||o[0].includes(q)||o[3].includes(q))&&(!t||o[2]===t)&&(!b||o[4]===b));
+ $('#ok').innerHTML=[['list','عدد العمليات',L.length],['meal','إجمالي الخصم',fmt(-L.filter(o=>o[2]==='خصم'&&o[8]==='ناجحة').reduce((a,o)=>a+o[6],0))+' ر.س'],['gift','إجمالي الشحن',fmt(L.filter(o=>o[2]==='شحن').reduce((a,o)=>a+o[6],0))+' ر.س'],['alert','مرفوضة',L.filter(o=>o[8]==='مرفوضة').length]].map(([i,t,v])=>`<div class="card kpi"><div class="top"><div class="ic">${svg(i)}</div></div><small>${t}</small><strong>${v}</strong></div>`).join('');
+ $('#otb').innerHTML=L.map(o=>`<tr><td>${o[0]}</td><td style="color:var(--ink2)">${o[1]}</td><td><span class="badge ${ot[o[2]]}">${o[2]}</span></td><td><b>${o[3]}</b></td><td>${o[4]}</td><td>${o[5]}</td><td class="num" style="color:${o[6]>0?'var(--gd)':'inherit'}">${o[6]>0?'+ ':'− '}${fmt(Math.abs(o[6]))}</td><td class="num">${fmt(o[7])}</td><td><span class="badge ${o[8]==='مرفوضة'?'b-r':'b-g'}">${o[8]}</span></td></tr>`).join('');
+ $('#ovo').innerHTML=OP.slice(0,5).map(o=>`<tr><td><b>${o[2]} · ${o[3]}</b><div style="color:var(--ink2);font-size:13px">${o[4]} · ${o[1]}</div></td><td class="num" style="text-align:end;color:${o[6]>0?'var(--gd)':'inherit'}">${o[6]>0?'+':'−'}${fmt(Math.abs(o[6]))}</td></tr>`).join('')};
+['#oq','#ot','#ob'].forEach(s=>$(s).addEventListener('input',drawOP));
+// ---- devices
+const DV=[['iPad كاشير 1','الرياض','خالد المطيري','الآن',42,1],['iPad كاشير 2','الرياض','خالد المطيري','قبل 5 د',18,1],['Galaxy Tab الخرج','الخرج 1','محمد الهاجري','قبل 2 د',31,1],['iPad الخرج 2','الخرج 2','محمد الهاجري','قبل 40 د',9,1],['جوال أحمد الشخصي','الرياض','—','أمس',0,0]];
+$('#dtb').innerHTML=DV.map(d=>`<tr><td><b>${d[0]}</b></td><td>${d[1]}</td><td>${d[2]}</td><td style="color:var(--ink2)">${d[3]}</td><td class="num">${d[4]}</td><td>${tg(d[5])}</td></tr>`).join('');
+$('#adddev').addEventListener('click',()=>{$('#pcode').textContent=String(Math.floor(100000+Math.random()*900000));$('#pair').hidden=false;toast('تم إنشاء رمز ربط جديد')});
+
+$('#kpis').innerHTML=[['cash','المحصّل نقداً','248,000 ر.س','▲ 12%'],['gift','الرصيد الممنوح','291,400 ر.س','▲ 10%'],['meal','المستهلك','186,350 ر.س','▲ 8%'],['wallet','الرصيد القائم','96,820 ر.س',''],['clock','رصيد منتهي','8,230 ر.س','▼ 3%'],['undo','الاستردادات','3,150 ر.س','4 طلبات'],['users','المشتركون النشطون','1,432','▲ 64'],['store','الفروع العاملة','3','']].map(([i,t,v,d])=>`<div class="card kpi"><div class="top"><div class="ic">${svg(i)}</div><em>${d}</em></div><small>${t}</small><strong>${v}</strong></div>`).join('');
+$('#bars').innerHTML=[4200,5500,3800,6100,7000,4800,6600,7400,5800,8000,6300,7700,6900,8500].map(v=>`<div style="height:${v/90}%" data-v="${v.toLocaleString('en-US')}"></div>`).join('');
+
+const drawC=()=>{const q=$('#q').value.trim(),s=$('#st').value;$('#ctb').innerHTML=C.filter(c=>(!q||c.n.includes(q)||c.ph.includes(q))&&(!s||c.s===s)).map(c=>`<tr class="click" data-c="${c.id}" tabindex="0"><td><b>${esc(c.n)}</b></td><td>${c.ph}</td><td>${c.p}</td><td class="num">${fmt(c.b)}</td><td>${c.e}</td><td>${c.br}</td><td><span class="badge ${tone[c.s]}">${c.s}</span></td></tr>`).join('')||'<tr><td colspan="7" style="text-align:center;color:var(--mut)">لا توجد نتائج</td></tr>'};
+$('#q').addEventListener('input',drawC);$('#st').addEventListener('change',drawC);
+const openC=(id,go=true)=>{const c=C.find(x=>x.id==id);if(!c)return;cur=c;$('#cav').textContent=c.n[0];$('#cname').innerHTML=`${esc(c.n)} <span class="badge ${tone[c.s]}" style="vertical-align:middle">${c.s}</span>`;$('#cmeta').textContent=`${c.ph} · فرع الاشتراك: ${c.br}`;$('#cbal').textContent=fmt(c.b)+' ر.س';
+ $('#freeze').textContent=c.s==='مجمّد'?'إلغاء التجميد':'تجميد الاشتراك';$('#suspend').textContent=c.s==='موقوف'?'إعادة تفعيل الحساب':'إيقاف الحساب';
+ const CR={PLUS:[1000,1200],ELITE:[2000,2500],BASIC:[500,570]}[c.p]||[0,0];const pr=CR[1]?CR[0]/CR[1]:1;$('#cpaid').textContent=fmt(c.b*pr);$('#cbonus').textContent=fmt(c.b*(1-pr));
+ let L=c.b>0?[['خصم · طبق دجاج','TX-118734 · الرياض · أحمد',-27],['عكس خصم · سلطة كينوا','RV-0031 · الخرج 1 · اعتمد: خالد',25],['خصم · سلطة كينوا','TX-118540 · الخرج 1 · سلمى',-25],['خصم · عصير أخضر × 2','TX-118201 · الرياض · أحمد',-28]]:[['انتهاء صلاحية الرصيد','آلي · نهاية الاشتراك',-80]];
+ let sum=L.reduce((a,x)=>a+x[2],0);if(c.b>0){const rest=c.b-sum-CR[1];if(c.b-sum>CR[1])L=[];else if(rest<0)L.push(['خصومات سابقة','عمليات متعددة · كل الفروع',rest]);}
+ let bal=c.b;$('#ledger').innerHTML=L.map(([t,r,a])=>{const row=`<tr><td><b>${t}</b></td><td style="color:var(--ink2)">${r}</td><td class="num" style="color:${a>0?'var(--gd)':'inherit'}">${a>0?'+ ':'− '}${fmt(Math.abs(a))}</td><td class="num">${fmt(bal)}</td></tr>`;bal-=a;return row}).join('')+(c.b>0?`<tr><td><b>شحن باقة ${c.p} (${fmt(CR[0])} مدفوع + ${fmt(CR[1]-CR[0])} إضافي)</b></td><td style="color:var(--ink2)">RC-00917 · ${c.br} · فودكس FDX-773190</td><td class="num" style="color:var(--gd)">+ ${fmt(CR[1])}</td><td class="num">${fmt(CR[1])}</td></tr>`:'');
+ $('#csub').innerHTML=`<h3>الاشتراك الحالي</h3>${[['الباقة',c.p],['ينتهي',c.e],['فرع البيع',c.br],['رصيد منتهي',c.s==='منتهي'?'80.00':'0.00']].map(([k,v])=>`<div class="kv"><span>${k}</span><b>${v}</b></div>`).join('')}`;
+ if(go)location.hash='customer'};
+let cur=C[0];
+$('#ctb').addEventListener('click',e=>{const r=e.target.closest('[data-c]');if(r)openC(r.dataset.c)});
+$('#ctb').addEventListener('keydown',e=>{const r=e.target.closest('[data-c]');if(r&&e.key==='Enter')openC(r.dataset.c)});
+$('#suspend').addEventListener('click',()=>{const on=cur.s!=='موقوف';cur.prev=on?cur.s:cur.prev;cur.s=on?'موقوف':(cur.prev||'نشط');AU.unshift([`${on?'إيقاف':'إعادة تفعيل'} حساب · ${cur.n}`,'محمد · مالك','الآن',on?cur.prev:'موقوف',cur.s,on?'إيقاف من لوحة التحكم — يمنع الدخول والخصم':'إعادة تفعيل']);drawA();drawC();openC(cur.id,false);toast(on?'تم إيقاف الحساب — لا يستطيع الدخول أو الخصم':'تمت إعادة تفعيل الحساب')});
+$('#freeze').addEventListener('click',()=>{cur.s=cur.s==='مجمّد'?'نشط':'مجمّد';AU.unshift([`${cur.s==='مجمّد'?'تجميد':'إلغاء تجميد'} اشتراك · ${cur.n}`,'محمد · مالك','الآن',cur.s==='مجمّد'?'نشط':'مجمّد',cur.s,'إجراء من لوحة التحكم']);drawA();drawC();openC(cur.id);toast(cur.s==='مجمّد'?'تم تجميد الاشتراك وتسجيله في سجل التدقيق':'تم إلغاء التجميد')});
+
+const drawAP=()=>{$('#apn').textContent=AP.length;$('#apn').style.display=AP.length?'':'none';$('#apl').innerHTML=AP.length?AP.map(a=>`<div class="card" style="display:grid;grid-template-columns:minmax(0,1fr) auto;gap:16px;align-items:center"><div><div style="display:flex;gap:8px;align-items:center;flex-wrap:wrap"><h3>${a.id} · ${a.t}</h3><span class="badge b-a">قيد المراجعة</span></div><p style="color:var(--ink2)">العميل: ${a.c} · مرسل من: ${a.who}</p><p style="color:var(--ink2)">السبب: ${a.why}</p><p class="sample">التوزيع: ${a.split}</p></div><div style="text-align:start"><div class="num" style="font-size:24px;margin-bottom:8px">${fmt(a.a)} ر.س</div><div class="tools"><button class="btn danger" data-rej="${a.id}">رفض</button><button class="btn" data-ok="${a.id}">اعتماد</button></div></div></div>`).join(''):'<div class="card" style="text-align:center;color:var(--ink2)">لا توجد طلبات بانتظار الاعتماد ✓</div>'};
+$('#apl').addEventListener('click',e=>{const ok=e.target.dataset.ok,rj=e.target.dataset.rej,id=ok||rj;if(!id)return;const a=AP.find(x=>x.id===id);AP=AP.filter(x=>x.id!==id);AU.unshift([`${ok?'اعتماد':'رفض'} ${a.t} ${a.id}`,'محمد · مالك','الآن','قيد المراجعة',ok?'معتمد':'مرفوض',a.why]);drawAP();drawA();toast(ok?`تم الاعتماد — أُعيد ${fmt(a.a)} ر.س مرة واحدة`:'تم رفض الطلب')});
+
+$('#brl').innerHTML=BR.map((b,i)=>`<div class="card" style="display:flex;flex-direction:column;gap:12px"><div style="display:flex;justify-content:space-between;align-items:center"><div><h3>${b.n}</h3><small style="color:var(--ink2)">${b.c}</small></div>${tg(b.on,'b'+i)}</div><div style="display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px"><div style="background:var(--bg);border-radius:12px;padding:10px"><small style="color:var(--ink2)">الموظفون</small><div class="num">${b.e}</div></div><div style="background:var(--bg);border-radius:12px;padding:10px"><small style="color:var(--ink2)">مبيعات الشهر</small><div class="num">${b.s}</div></div></div><span class="badge ${b.on?'b-g':'b-x'}" id="bs${i}" style="align-self:flex-start">${b.on?'نشط':'معطّل'}</span></div>`).join('');
+
+$('#ptb').innerHTML=PR.map((p,i)=>`<tr><td><b>${p[0]}</b></td><td style="color:var(--ink2)">${p[1]}</td>${[2,3,4].map(j=>`<td><input class="sel" style="width:96px;height:38px;font-size:16px" inputmode="decimal" id="pr${i}_${j}" value="${p[j]?p[j].toFixed(2):'—'}" aria-label="سعر ${p[0]}"></td>`).join('')}<td>${tg(p[5])}</td></tr>`).join('');
+$('#ptb').addEventListener('input',e=>{if(e.target.matches('input'))e.target.style.borderColor='var(--g)'});
+$('#savep').addEventListener('click',()=>{const ch=[...document.querySelectorAll('#ptb input')].filter(i=>i.style.borderColor);ch.forEach(i=>i.style.borderColor='');AU.unshift([`تعديل أسعار (${ch.length} صنف)`,'محمد · مالك','الآن','—','محدّث','تحديث قائمة الأسعار']);drawA();toast(ch.length?`تم حفظ ${ch.length} سعر — العمليات السابقة لم تتغير`:'لا توجد تعديلات')});
+
+$('#pkl').innerHTML=PK.map(p=>`<div class="card" style="${p[7]?'background:var(--side);color:#fff;border:0':''}"><div style="display:flex;justify-content:space-between;align-items:center"><h2>${p[0]} <span class="badge b-x">${p[1]}</span></h2><span class="badge ${p[6]}">${p[5]}</span></div><p style="margin-top:10px;color:${p[7]?'#ccc':'var(--ink2)'}">السعر ${p[2]} ر.س · ${p[4]} يوم</p><div style="font-size:28px;font-weight:800;color:${p[7]?'var(--g)':'var(--gd)'}">رصيد ${p[3]}</div><div class="tools" style="margin-top:10px"><button class="btn ${p[7]?'':'soft'}" data-toast="تعديل ${p[0]} سيُحفظ كنسخة جديدة">تعديل</button><button class="btn out" data-toast="سجل نسخ ${p[0]}" style="${p[7]?'background:transparent;color:#fff;border-color:#555':''}">السجل</button></div></div>`).join('');
+
+const rc={'كاشير':'b-x','مدير فرع':'b-k','محاسب':'b-b'};
+$('#stb').innerHTML=ST.map(s=>`<tr><td><b>${s[0]}</b></td><td>${s[1]}</td><td>${s[2]}</td><td><span class="badge ${rc[s[3]]}">${s[3]}</span></td><td style="color:var(--ink2)">${s[4]}</td><td>${tg(s[5])}</td></tr>`).join('');
+$('#mtb').innerHTML=MX.map(m=>`<tr><td>${m[0]}</td>${m.slice(1).map(v=>`<td>${v?'<span class="badge b-g">✓</span>':'<span style="color:var(--mut)">—</span>'}</td>`).join('')}</tr>`).join('');
+
+const prev=()=>{$('#ptitle').textContent=$('#ctitle').value;$('#pbody').textContent=$('#cbody').value};['#ctitle','#cbody'].forEach(s=>$(s).addEventListener('input',prev));prev();
+
+$('#rpl').innerHTML=[['list','تقرير العمليات','الخصم والشحن والعكس'],['wallet','تقرير الأرصدة','متاح · منتهي · مجمّد'],['cash','تقرير التحصيل','حسب فرع البيع'],['rec','تقرير المبيعات','حسب الصنف والفرع']].map(([i,t,s])=>`<button class="card kpi" style="text-align:start;cursor:pointer" data-toast="تم تجهيز ${t} (نموذج)"><div class="ic">${svg(i)}</div><h3 style="margin-top:10px">${t}</h3><small>${s}</small></button>`).join('');
+$('#stl').innerHTML=[['الخرج 1 ← الرياض',12420,10350,2070,-27,10327.5],['الرياض ← الخرج 1',8640,7200,1440,0,7200],['الخرج 2 ← الرياض',3105,2587.5,517.5,-25,2566.67],['الرياض ← الخرج 2',1980,1650,330,0,1650]].map(r=>`<tr><td><b>${r[0]}</b></td>${r.slice(1,5).map(v=>`<td class="num">${fmt(v)}</td>`).join('')}<td class="num" style="color:var(--gd)">${fmt(r[5])}</td></tr>`).join('');
+
+const drawA=()=>{const q=$('#aq').value.trim();$('#atb').innerHTML=AU.filter(a=>!q||a.join(' ').includes(q)).map(a=>`<tr><td><b>${esc(a[0])}</b></td>${a.slice(1).map(v=>`<td style="color:var(--ink2)">${esc(v)}</td>`).join('')}</tr>`).join('')};$('#aq').addEventListener('input',drawA);
+
+const SET1=[['ترحيل الرصيد عند التجديد خلال المهلة','غير مفعّل حتى اعتماد قواعده',0],['الدفع المختلط','رصيد + دفع خارجي عند عدم كفاية الرصيد',0],['الاسترداد النقدي','السقف = المتبقي المدفوع · الإضافي لا يُصرف نقداً',1]];
+const SET2=[['الربط مع فودكس','عند عدم الربط يُسجل مرجع الفاتورة يدوياً',0],['Apple Wallet','بطاقة رصيد في محفظة آبل',0],['الدفع الإلكتروني','بوابة دفع للاشتراك من التطبيق',0],['ربط أجهزة الكاشير','الخصم فقط من أجهزة مسجلة',1]];
+const row=([t,s,on])=>`<div style="display:flex;gap:14px;align-items:center;padding:14px 0;border-top:1px solid var(--line)"><div style="flex:1"><b>${t}</b><div style="color:var(--ink2);font-size:14px">${s}</div></div>${tg(on)}</div>`;
+const selr=(t,s,o)=>`<div style="display:flex;gap:14px;align-items:center;padding:14px 0;border-top:1px solid var(--line)"><div style="flex:1"><b>${t}</b><div style="color:var(--ink2);font-size:14px">${s}</div></div><select class="sel">${o.map(x=>`<option>${x}</option>`).join('')}</select></div>`;
+$('#set1').innerHTML='<h3>الرصيد والصلاحية</h3>'+SET1.slice(0,1).map(row).join('')+selr('مدة مهلة الترحيل','بعدها لا يُرحّل الرصيد المنتهي',['7 أيام','3 أيام','14 يوم'])+SET1.slice(1).map(row).join('');
+$('#set2').innerHTML='<h3>الأمان والتكاملات</h3>'+selr('صلاحية رمز QR','يتجدد تلقائياً',['60 ثانية','30 ثانية','120 ثانية'])+selr('محاولات OTP','إيقاف مؤقت بعد المحاولات الخاطئة',['5 محاولات','3 محاولات'])+SET2.map(row).join('');
+
+document.addEventListener('click',e=>{const t=e.target.closest('.tg');if(t){const on=t.getAttribute('aria-pressed')!=='true';t.setAttribute('aria-pressed',on);if(t.dataset.id&&t.dataset.id[0]==='b'){const i=+t.dataset.id.slice(1),b=$('#bs'+i);b.textContent=on?'نشط':'معطّل';b.className='badge '+(on?'b-g':'b-x');toast(on?'تم تفعيل الفرع':'تم تعطيل الفرع — توقف الخصم فيه فوراً')}return}
+ const d=e.target.closest('[data-toast]');if(d)toast(d.dataset.toast)});
+
+const route=()=>{let h=location.hash.slice(1);if(!document.getElementById('v-'+h))h='overview';document.querySelectorAll('.view').forEach(v=>v.classList.toggle('on',v.id==='v-'+h));const nv=h==='customer'?'customers':h;document.querySelectorAll('#nav a').forEach(a=>a.classList.toggle('on',a.dataset.v===nv));window.scrollTo(0,0)};
+addEventListener('hashchange',route);
+drawC();drawAP();drawA();drawRV();drawSB();drawXP();drawOP();openC(1,false);route();
+}
+</script>
+</body>
+</html>
